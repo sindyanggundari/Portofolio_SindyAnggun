@@ -272,5 +272,61 @@
         </style>
         <script src="script.js">
         </script>
+
+        
+        <!-- Tombol Kembali ke Atas -->
+		<button id="btnKeAtas" title="Kembali ke atas">↑</button>
+
+		<style>
+		  /* Efek scroll halus untuk seluruh halaman */
+		  html {
+			scroll-behavior: smooth;
+		  }
+
+		  /* Desain tombol mengambang */
+		  #btnKeAtas {
+			display: none; /* Sembunyikan secara default */
+			position: fixed; /* Membuat tombol mengambang */
+			bottom: 30px; /* Jarak dari bawah layar */
+			right: 30px; /* Jarak dari kanan layar */
+			z-index: 999; /* Memastikan tombol selalu di lapisan paling atas */
+			border: none;
+			outline: none;
+			background-color: #456b55; /* Warna tombol */
+			color: white; /* Warna panah */
+			cursor: pointer;
+			width: 45px;
+			height: 45px;
+			border-radius: 50%; /* Membuat tombol bulat */
+			font-size: 20px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+			transition: background-color 0.3s, transform 0.2s;
+		  }
+
+		  #btnKeAtas:hover {
+			background-color: #456b55; /* Warna saat kursor diarahkan */
+			transform: translateY(-3px); /* Efek sedikit terangkat */
+		  }
+		</style>
+
+		<script>
+		  const btnKeAtas = document.getElementById("btnKeAtas");
+
+		  // Munculkan tombol saat halaman di-scroll lebih dari 200px
+		  window.onscroll = function () {
+			if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+			  btnKeAtas.style.display = "block";
+			} else {
+			  btnKeAtas.style.display = "none";
+			}
+		  };
+
+		  // Kembali ke atas saat tombol diklik
+		  btnKeAtas.addEventListener("click", function () {
+			window.scrollTo({
+			  top: 0,
+			  behavior: "smooth"
+			});
+		  });
     </body>
 </html>
